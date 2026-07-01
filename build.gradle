@@ -1,0 +1,62 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.codeit'
+version = '1.0.0'
+description = 'deokhugam-common'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+    api 'org.springframework.data:spring-data-jpa:3.4.5'
+    api 'org.hibernate.orm:hibernate-core:6.6.13.Final'
+    api 'com.fasterxml.jackson.core:jackson-annotations:2.18.3'
+
+    implementation 'com.fasterxml.uuid:java-uuid-generator:5.1.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+//  github에서 ci로 배포를 돌린다.
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'deokhugam-common'
+        }
+    }
+    repositories {
+        maven {
+            name = "deokhugamCommonPackages"
+            url = uri("https://maven.pkg.github.com/codeit-bootcamp-sb12-midproject-team4/sb12-deokhugam-team4-common")
+            credentials {
+                username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
+                password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+}
