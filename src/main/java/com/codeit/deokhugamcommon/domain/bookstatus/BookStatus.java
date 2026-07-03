@@ -48,10 +48,9 @@ public class BookStatus extends UpdatableEntity {
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "status", length = 10, nullable = false)
-	private BookStatusType status; // Enum ?ъ슜 沅뚯옣
+	private BookStatusType status; // Enum 사용 권장
 
 	public void updateStatus(BookStatusType status) {
 		this.status = status;
 	}
 }
-

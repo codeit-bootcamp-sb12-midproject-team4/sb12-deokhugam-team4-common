@@ -7,12 +7,13 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum PeriodType {
 
-    DAILY("DAILY", "?쇨컙"),
-    WEEKLY("WEEKLY", "二쇨컙"),
-    MONTHLY("MONTHLY", "?붽컙"),
-    ALL_TIME("ALL_TIME", "?꾩껜");
+	REALTIME("REALTIME", "실시간"),
+	DAILY("DAILY", "일간"),
+	WEEKLY("WEEKLY", "주간"),
+	MONTHLY("MONTHLY", "월간"),
+	ALL_TIME("ALL_TIME", "전체");
 
-    private final String code;
-    private final String description;
+	private final String code;
+	private final String description;
 
 }

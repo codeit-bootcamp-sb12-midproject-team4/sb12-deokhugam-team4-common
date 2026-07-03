@@ -25,22 +25,25 @@ import lombok.experimental.SuperBuilder;
 @Table(
 	name = "popular_book",
 	uniqueConstraints = {
-		@UniqueConstraint(name = "uq_popular_book_date", columnNames = {"period", "book_id", "batch_date"}),
-		@UniqueConstraint(name = "uq_popular_book_ranking", columnNames = {"period", "batch_date", "ranking"})
+		@UniqueConstraint(name = "uq_popular_book_dataset_book", columnNames = {"dataset_id", "book_id"}),
+		@UniqueConstraint(name = "uq_popular_book_dataset_ranking", columnNames = {"dataset_id", "ranking"})
 	}
 )
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@ToString(callSuper = true) // 遺紐⑥쓽 id, createdAt源뚯? ?쒕늿??濡쒓렇濡?李랁엳?꾨줉 ?ㅼ젙
-@SuperBuilder // 遺紐⑥쓽 @SuperBuilder? ?꾨꼍?섍쾶 ???띿쓣 ?대８
+@ToString(callSuper = true) // 부모의 id, createdAt까지 한눈에 로그로 찍히도록 설정
+@SuperBuilder // 부모의 @SuperBuilder와 완벽하게 한 쌍을 이룸
 public class PopularBook extends BaseEntity {
 
 	@JdbcTypeCode(SqlTypes.BINARY)
 	@Column(name = "book_id", nullable = false)
 	private UUID bookId;
 
+	@Column(name = "dataset_id", nullable = false)
+	private Long datasetId;
+
 	@Enumerated(EnumType.STRING)
-	@Column(name = "period", nullable = false, columnDefinition = "ENUM('DAILY', 'WEEKLY', 'MONTHLY', 'ALL_TIME')")
+	@Column(name = "period", nullable = false)
 	private PeriodType period;
 
 	@Column(name = "ranking", nullable = false)
@@ -73,4 +76,3 @@ public class PopularBook extends BaseEntity {
 	@Column(name = "batch_date", nullable = false)
 	private LocalDate batchDate;
 }
-

@@ -25,22 +25,27 @@ import lombok.experimental.SuperBuilder;
 @Table(
 	name = "popular_review",
 	uniqueConstraints = {
-		@UniqueConstraint(name = "uq_popular_review_date", columnNames = {"period", "review_id", "batch_date"}),
-		@UniqueConstraint(name = "uq_popular_review_ranking", columnNames = {"period", "batch_date", "ranking"})
+		@UniqueConstraint(name = "uq_popular_review_dataset_review",
+			columnNames = {"dataset_id", "review_id"}),
+		@UniqueConstraint(name = "uq_popular_review_dataset_ranking",
+			columnNames = {"dataset_id", "ranking"})
 	}
 )
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@ToString(callSuper = true) // 遺紐⑥쓽 id, createdAt源뚯? 濡쒓렇??李랁엳?꾨줉 理쒖쟻??
-@SuperBuilder // BaseEntity??@SuperBuilder? 留ㅽ븨
+@ToString(callSuper = true) // 부모의 id, createdAt까지 로그에 찍히도록 최적화
+@SuperBuilder // BaseEntity의 @SuperBuilder와 매핑
 public class PopularReview extends BaseEntity {
 
 	@JdbcTypeCode(SqlTypes.BINARY)
 	@Column(name = "review_id", nullable = false)
 	private UUID reviewId;
 
+	@Column(name = "dataset_id", nullable = false)
+	private Long datasetId;
+
 	@Enumerated(EnumType.STRING)
-	@Column(name = "period", nullable = false, columnDefinition = "ENUM('DAILY', 'WEEKLY', 'MONTHLY', 'ALL_TIME')")
+	@Column(name = "period", nullable = false)
 	private PeriodType period;
 
 	@Column(name = "ranking", nullable = false)
@@ -58,8 +63,8 @@ public class PopularReview extends BaseEntity {
 	@Column(name = "user_nickname", nullable = false, length = 20)
 	private String userNickname;
 
-	@Column(name = "review_content", nullable = false, length = 1000)
-	private String reviewContent;
+	@Column(name = "review_summary", nullable = false, length = 300)
+	private String reviewSummary;
 
 	@Column(name = "review_rating", nullable = false)
 	private Integer reviewRating;
@@ -76,4 +81,3 @@ public class PopularReview extends BaseEntity {
 	@Column(name = "batch_date", nullable = false)
 	private LocalDate batchDate;
 }
-
