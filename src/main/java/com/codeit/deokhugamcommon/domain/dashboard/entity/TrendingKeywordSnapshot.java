@@ -27,13 +27,13 @@ import lombok.ToString;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @ToString
 @Builder
-@AllArgsConstructor(access = AccessLevel.PRIVATE) // 鍮뚮뜑 ?⑦꽩??而댄뙆???덉젙?깆쓣 ?꾪빐 異붽?
+@AllArgsConstructor(access = AccessLevel.PRIVATE) // 빌더 패턴의 컴파일 안정성을 위해 추가
 public class TrendingKeywordSnapshot {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY) // ?쒖감??PK ?앹꽦?쇰줈 Clustered Index 理쒖쟻??
-	@Column(name = "snapshot_id", nullable = false)
-	private Long snapshotId;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "dataset_id", nullable = false)
+	private Long datasetId;
 
 	@Column(name = "calculated_at", nullable = false)
 	private LocalDateTime calculatedAt;

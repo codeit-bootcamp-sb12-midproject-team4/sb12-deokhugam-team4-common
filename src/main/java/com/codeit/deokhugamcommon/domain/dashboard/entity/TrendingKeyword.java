@@ -19,20 +19,19 @@ import lombok.ToString;
 
 @Entity
 @Table(name = "trending_keyword")
-@IdClass(TrendingKeywordId.class) // 蹂듯빀???대옒??吏??
+@IdClass(TrendingKeywordId.class) // 복합키 클래스 지정
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@ToString // 濡쒓렇 異붿쟻???꾪빐 異붽?
-@Builder // ?대옒???덈꺼濡??대룞?섏뿬 ?앹꽦??肄붾뱶 泥?냼
+@ToString // 로그 추적을 위해 추가
+@Builder // 클래스 레벨로 이동하여 생성자 코드 청소
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class TrendingKeyword {
 
 	@Id
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "snapshot_id", nullable = false)
+	@JoinColumn(name = "dataset_id", referencedColumnName = "dataset_id", nullable = false)
 	@ToString.Exclude
-	private TrendingKeywordSnapshot snapshot; // ?앸퀎??愿怨?(PK?댁옄 FK)
-
+	private TrendingKeywordSnapshot snapshot;
 	@Id
 	@Column(name = "ranking", nullable = false)
 	private Integer ranking;

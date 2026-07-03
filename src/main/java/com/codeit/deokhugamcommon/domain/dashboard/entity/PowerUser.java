@@ -25,22 +25,27 @@ import lombok.experimental.SuperBuilder;
 @Table(
 	name = "power_user",
 	uniqueConstraints = {
-		@UniqueConstraint(name = "uq_power_user_date", columnNames = {"period", "user_id", "batch_date"}),
-		@UniqueConstraint(name = "uq_power_user_ranking", columnNames = {"period", "batch_date", "ranking"})
+		@UniqueConstraint(name = "uq_power_user_dataset_user",
+			columnNames = {"dataset_id", "user_id"}),
+		@UniqueConstraint(name = "uq_power_user_dataset_ranking",
+			columnNames = {"dataset_id", "ranking"})
 	}
 )
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@ToString(callSuper = true) // 遺紐⑥쓽 id, createdAt源뚯? 濡쒓렇???ы븿
-@SuperBuilder // BaseEntity??@SuperBuilder? 留ㅽ븨
+@ToString(callSuper = true) // 부모의 id, createdAt까지 로그에 포함
+@SuperBuilder // BaseEntity의 @SuperBuilder와 매핑
 public class PowerUser extends BaseEntity {
 
 	@JdbcTypeCode(SqlTypes.BINARY)
 	@Column(name = "user_id", nullable = false)
 	private UUID userId;
 
+	@Column(name = "dataset_id", nullable = false)
+	private Long datasetId;
+
 	@Enumerated(EnumType.STRING)
-	@Column(name = "period", nullable = false, columnDefinition = "ENUM('DAILY', 'WEEKLY', 'MONTHLY', 'ALL_TIME')")
+	@Column(name = "period", nullable = false)
 	private PeriodType period;
 
 	@Column(name = "ranking", nullable = false)
@@ -61,4 +66,3 @@ public class PowerUser extends BaseEntity {
 	@Column(name = "batch_date", nullable = false)
 	private LocalDate batchDate;
 }
-

@@ -22,13 +22,12 @@ public enum BookStatusType {
 		return Arrays.stream(values())
 			.filter(status -> status.getValue().equals(value))
 			.findFirst()
-			.orElseThrow(() -> new IllegalArgumentException("?????녿뒗 ?꾩꽌 ?곹깭媛? " + value));
+			.orElseThrow(() -> new IllegalArgumentException("알 수 없는 도서 상태값: " + value));
 	}
 
 	@JsonValue
 	public String getValue() {
 		return value;
 	}
-
 
 }
